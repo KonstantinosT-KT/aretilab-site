@@ -1,0 +1,119 @@
+/* ARETI Lab: κοινό στυλ για όλες τις σελίδες */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#0e0e0e);
+  --ink:light-dark(#111,#f2f2f2);
+  --mute:light-dark(#595959,#a6a6a6);
+  --red:light-dark(#e4002b,#ff4060);
+  --field:light-dark(#f0f0f0,#1b1b1b);
+  --card:light-dark(#fff,#151515);
+  --metal:light-dark(#cfcfcf,#4b4b4b);
+  --metal-l:light-dark(#e8e8e8,#626262);
+  --metal-d:light-dark(#a8a8a8,#383838);
+  --shade:light-dark(rgb(0 0 0/.12),rgb(0 0 0/.55));
+  --device:light-dark(#161616,#2c2c2c);
+  --band:light-dark(#111,#1b1b1b);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,"Noto Sans",Arial,sans-serif;
+  overflow-x:clip;border-top:10px solid var(--ink);
+}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:16px;background:var(--bg);padding:8px 12px;z-index:9}
+
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+
+/* Κεφαλίδα */
+header.top{padding-block:16px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 32px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.01em;white-space:nowrap}
+.logo i{width:22px;height:22px;background:var(--red);display:block}
+.logo span{font-weight:400}
+nav ul{display:flex;gap:0 22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:16px;display:inline-block;padding:10px 0}
+.lang{font-weight:700;font-size:15px;border:2px solid var(--ink);padding:0 12px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.lang:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:860px){
+  header.top nav{order:3;flex-basis:100%}
+  header.top nav ul{gap:0 18px}
+  .lang{margin-left:auto}
+}
+
+/* Πρώτη οθόνη */
+.hero{padding-top:clamp(16px,3vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.025em;margin:0 0 20px;font-weight:800}
+.lead{font-size:clamp(18px,1.5vw,20px);max-width:34em;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn.main:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.art{margin:0}
+.art svg{width:100%}
+.art text{font:600 15px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;fill:var(--ink)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.art text{display:none}}
+
+/* Ενότητες: τίτλος αριστερά, περιεχόμενο δεξιά */
+.sec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:24px clamp(24px,4vw,64px);border-top:3px solid currentColor;padding-top:24px}
+h2{font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.intro{margin:12px 0 0;color:var(--mute);font-size:16px;max-width:22em}
+h3{font-size:20px;line-height:1.2;margin:0 0 6px;font-weight:700}
+.sec p{margin:0}
+@media(max-width:860px){.sec .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:28px 32px}
+.item{border-top:1px solid var(--mute);padding-top:14px}
+
+/* Σκούρα ζώνη τομέων */
+.dark{background:var(--band);color:#fff}
+.dark .intro{color:#bdbdbd}
+.dark .item{border-top-color:#5a5a5a}
+.dark .item p{color:#d6d6d6}
+.dark h3::before{content:"";display:inline-block;width:10px;height:10px;background:var(--red);margin-right:10px;vertical-align:2px}
+
+/* Τρόπος δουλειάς */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.steps li{border-top:6px solid var(--metal);padding:16px 18px 0 0}
+.steps li.key{border-top-color:var(--red)}
+.steps p{font-size:16px}
+.wide .wrap{grid-template-columns:minmax(0,1fr)}
+.wide .intro{max-width:40em}
+@media(max-width:1000px){
+  .steps{grid-template-columns:minmax(0,1fr);gap:4px}
+  .steps li{border-top:0;border-left:6px solid var(--metal);padding:6px 0 14px 18px}
+  .steps li.key{border-left-color:var(--red)}
+}
+
+.text{font-size:19px;max-width:38em}
+
+/* Επικοινωνία */
+.mail{font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;text-decoration:none;display:inline-block;margin:6px 0 20px;border-bottom:4px solid var(--red);line-height:1.2}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 24px;margin:0;font-size:16px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+
+/* Υποσέλιδο */
+footer.foot{padding-block:28px 40px}
+footer.foot .wrap{display:flex;gap:8px 28px;flex-wrap:wrap;border-top:3px solid var(--ink);padding-top:18px;font-size:15px}
+
+/* Σελίδες κειμένου (απόρρητο, 404) */
+.doc .wrap{max-width:46em;margin-inline:0}
+.doc h1{font-size:clamp(32px,4vw,44px)}
+.doc h2{font-size:22px;margin:32px 0 8px;letter-spacing:-.01em}
+.doc p{margin:0 0 12px}
+.doc .date{color:var(--mute);font-size:15px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
