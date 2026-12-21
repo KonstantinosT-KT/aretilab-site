@@ -1,9 +1,10 @@
-/* ARETI Lab: φωτεινό ή σκοτεινό θέμα, και email προστατευμένο από bots.
+/* ARETI Lab: φωτεινό ή σκοτεινό θέμα, μενού για κινητά και email προστατευμένο από bots.
    Η επιλογή θέματος μένει μόνο στον browser του επισκέπτη (localStorage), δεν στέλνεται πουθενά. */
 (function () {
   var root = document.documentElement, key = 'theme', saved = null;
   try { saved = localStorage.getItem(key); } catch (e) {}
   if (saved === 'dark') root.setAttribute('data-theme', 'dark');
+  root.classList.add('js');
 
   function apply(theme) {
     if (theme === 'dark') root.setAttribute('data-theme', 'dark');
@@ -26,8 +27,26 @@
     }
   }
 
+  /* Μενού για κινητά: το κουμπί ανοίγει και κλείνει το μενού. Κλείνει και με Esc,
+     με επιλογή συνδέσμου ή με πάτημα έξω από την κεφαλίδα. */
+  function menu() {
+    var header = document.querySelector('header.top'), button = document.querySelector('.menu-btn');
+    if (!header || !button) return;
+    function set(open) {
+      header.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', String(open));
+    }
+    button.addEventListener('click', function () { set(!header.classList.contains('open')); });
+    header.addEventListener('click', function (event) { if (event.target.closest('.menu a')) set(false); });
+    document.addEventListener('click', function (event) { if (!header.contains(event.target)) set(false); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && header.classList.contains('open')) { set(false); button.focus(); }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     mail();
+    menu();
     var group = document.querySelector('.theme');
     if (!group) return;
     group.hidden = false;
